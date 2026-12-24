@@ -144,6 +144,14 @@ class DWEntryAbstract(EntryAbstract):
         use_json_field=True,
     )
 
+    def clean(self):
+        # puput insists on a body or a Markdown body. Posts here can live
+        # entirely in the content StreamField, so accept that too.
+        if self.body or self.markdown_body or not self.content:
+            super().clean()
+        else:
+            super(EntryAbstract, self).clean()
+
     # Average adult reading speed for technical prose; code slows readers down,
     # so this is deliberately on the low side.
     WORDS_PER_MINUTE = 200
