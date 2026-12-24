@@ -1,3 +1,5 @@
+aaaa bbbb
+
 In [my PyCon US recap](https://dawnwages.info/bajoran-engineer/2026/05/27/pycon-us-26/) back in May, I asked how our trusted software foundations (the PSF, the Linux Foundation, NumFOCUS, CNCF) were going to respond to AI. I didn’t have an answer. I still don’t have the whole thing, but in October I started working at one of them.
 
 ## PyCon US and OpenSSF
@@ -58,3 +60,5 @@ I always say accountability is an opportunity for celebration, so I want to cele
 I’m setting up a tower at home so I can run small models and specialized agents on my own hardware. And I’m going to keep doing both sides of this, the governance and the building.
 
 If you’re building agents right now, how does your team decide who approves what they do? I’d love to hear about it.
+
+cccc dddd
