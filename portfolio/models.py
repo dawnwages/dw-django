@@ -1,4 +1,5 @@
 import math
+import re
 
 from django.db import models
 from django.utils.html import strip_tags
@@ -170,6 +171,10 @@ class DWEntryAbstract(EntryAbstract):
         """Estimated minutes to read the body and content."""
         words = len(strip_tags(self.body or "").split())
         for block in self.content or []:
+            if block.block_type == "html":
+                # Raw HTML isn't searchable content, but people still read it.
+                words += len(strip_tags(re.sub(r"(?s)<style.*?</style>", "", block.value)).split())
+                continue
             for text in block.block.get_searchable_content(block.value):
                 words += len(strip_tags(str(text)).split())
         return max(1, math.ceil(words / self.WORDS_PER_MINUTE))
