@@ -60,7 +60,7 @@ I also [moved my agents from Metaflow to Prefect](https://dawnwages.info/bajoran
 
 ## So many conferences
 
-PyTexas, PyCon DE, PyCon US, PyCon Italia, EuroPython, DevRelCon, All Things Open, AGNTCon and PyCon Sweden. I got to keynote a few of them, and the breakfast at PyCon Italia was excellent (see photo).
+PyTexas, PyCon DE, PyCon US, PyCon Italia, EuroPython, DevRelCon, DjangoCon US, All Things Open, AGNTCon and PyCon Sweden. I got to keynote a few of them, and the breakfast at PyCon Italia was excellent (see photo).
 
 ![Dawn on stage at PyCon Sweden with a slide that says AI is moving fast](images/2026-in-review/pycon-sweden.jpg "PyCon Sweden")
 
@@ -87,6 +87,36 @@ I’m setting up a tower at home so I can run small models and specialized agent
 
 If you’re building agents right now, how does your team decide who approves what they do? I’d love to hear about it.
 
+## More from this year
+
+![Dawn smiling and pointing up](images/2026-in-review/hello.jpg)
+
+![Four people holding props in front of a PyCon DE and PyData Darmstadt backdrop. Dawn’s sign says pip install conda](images/2026-in-review/pycon-de.jpg "PyCon DE & PyData in Darmstadt")
+
+![Dawn holding a PyCon US 2026 badge with a ribbon that says Warning, may have opinions](images/2026-in-review/pycon-us-badge.jpg "PyCon US in Long Beach")
+
+![Dawn waving on stage at PyCon US](images/2026-in-review/pycon-us-stage.jpg "On stage at PyCon US")
+
+![Dawn in front of a PyCon Italia banner](images/2026-in-review/pycon-italia-selfie.jpg "PyCon Italia")
+
+![Seven friends smiling under a patio umbrella at night](images/2026-in-review/dinner.jpg)
+
+![Dawn and four friends outside a hotel](images/2026-in-review/friends-hotel.jpg)
+
+![A sunny selfie of Dawn and two friends](images/2026-in-review/sunny-selfie.jpg)
+
+![Dawn laughing and raising a glass with friends](images/2026-in-review/cheers.jpg "Cheers")
+
+![Numerically Speaking Live logo](images/2026-in-review/numerically-speaking-live.jpg "Numerically Speaking Live")
+
+![Diagram titled Abstraction can be messy, showing stacked layers from user intent down to firmware](images/2026-in-review/abstraction.jpg "Abstraction can be messy")
+
+![Handwritten session notes covered in dot votes, including donuts and magic tricks](images/2026-in-review/unconference-board.jpg "An unconference board, with dot votes")
+
+![Flower arrangements in vases on a wooden counter](images/2026-in-review/flowers.jpg "Flowers")
+
+![Cartoon avatar of Dawn with purple locs](images/2026-in-review/avatar.jpg)
+
 ![A beagle playing with a yellow bone-shaped toy](images/2026-in-review/beagle.jpg)
 
 ```raw-html
@@ -98,11 +128,11 @@ If you’re building agents right now, how does your team decide who approves wh
 .dw-water:hover .dw-water__tip,.dw-water:focus-within .dw-water__tip{display:block}
 </style>
 <div class="dw-water">
-<button type="button" class="dw-water__btn" aria-describedby="water-tip">💧 About 8 bottles of water</button>
+<button type="button" class="dw-water__btn" aria-describedby="water-tip">💧 About 11 bottles of water</button>
 <div class="dw-water__tip" id="water-tip" role="tooltip" tabindex="-1">
-<p><strong>About 8 bottles of water (≈4 L)</strong></p>
+<p><strong>About 11 bottles of water (≈5.4 L)</strong></p>
 <p>Estimated water used by the AI tools that helped research and draft this post, counted in 500 mL bottles. AI providers don’t publish per-chat figures, so this sits between two public benchmarks.</p>
-<p><strong>How it’s calculated:</strong><br>~1,100 prompt-equivalents × √(0.26 mL × 50 mL) = 1,100 × 3.6 mL ≈ 4 L ≈ 8 bottles</p>
+<p><strong>How it’s calculated:</strong><br>~1,500 prompt-equivalents × √(0.26 mL × 50 mL) = 1,500 × 3.6 mL ≈ 5.4 L ≈ 11 bottles</p>
 <ul>
 <li>0.26 mL: Google’s figure for a median Gemini text prompt.</li>
 <li>50 mL: Mistral’s figure for a ~400-token Le Chat response.</li>
