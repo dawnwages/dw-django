@@ -1,8 +1,9 @@
 import tempfile
 from pathlib import Path
 
-from django.core.management import call_command
+from django.core.management import CommandError, call_command
 from django.test import TestCase, override_settings
+from PIL import Image
 from puput.models import BlogPage, EntryPage
 from wagtail.models import Page, Site
 
@@ -92,3 +93,24 @@ class PublishPostsTests(TestCase):
         post.save_revision().publish()
         self.publish("--update")
         self.assertEqual(EntryPage.objects.get(slug="a-test-post").title, "A Test Post")
+
+    def test_images_become_header_and_figures(self):
+        Image.new("RGB", (40, 20), "purple").save(Path(self.dir.name, "photo.jpg"))
+        text = POST.replace("excerpt:", "header: photo.jpg\nheader_alt: Purple card\nexcerpt:")
+        text += '\n![A purple photo](photo.jpg "A *caption*")\n\n```raw-html\n<b>hi</b>\n```\n'
+        Path(self.dir.name, "a-test-post.md").write_text(text, encoding="utf-8")
+        with tempfile.TemporaryDirectory() as media, self.settings(MEDIA_ROOT=media):
+            self.publish()
+            post = EntryPage.objects.get(slug="a-test-post")
+            self.assertEqual(post.header_image.title, "Purple card")
+            figure, html = list(post.content)[-2:]
+            self.assertEqual(figure.block_type, "figure")
+            self.assertEqual(figure.value["alt_text"], "A purple photo")
+            self.assertIn("<em>caption</em>", str(figure.value["caption"]))
+            self.assertEqual((html.block_type, html.value), ("html", "<b>hi</b>"))
+
+    def test_missing_image_publishes_nothing(self):
+        Path(self.dir.name, "a-test-post.md").write_text(POST + "\n![Gone](nope.jpg)\n", encoding="utf-8")
+        with self.assertRaises(CommandError):
+            self.publish()
+        self.assertFalse(EntryPage.objects.filter(slug="a-test-post").exists())
